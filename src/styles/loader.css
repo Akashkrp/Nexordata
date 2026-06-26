@@ -1,0 +1,55 @@
+/* ============================================================
+   Loader — entry orchestration kept under the 500ms budget.
+   The overlay only fades; underlying HTML is already parsed
+   and indexable, so TTI is never blocked.
+   ============================================================ */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  gap: 18px;
+  background: var(--bg);
+  transition: opacity 220ms var(--ease-out), visibility 0s linear 220ms;
+}
+.loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader__mark {
+  color: var(--accent);
+  justify-self: center;
+  animation: loaderPulse 600ms var(--ease-inout) infinite alternate;
+}
+.loader__bar {
+  width: 180px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.loader__fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--deep-saffron), var(--forsythia));
+  transition: width 420ms var(--ease-out);
+}
+
+@keyframes loaderPulse {
+  from {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader__mark { animation: none; }
+}

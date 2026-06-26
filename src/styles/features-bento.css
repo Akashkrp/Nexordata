@@ -1,0 +1,179 @@
+/* ============================================================
+   Feature 2 — Bento (desktop) ⇄ Accordion (mobile)
+   Mobile-first: default is the accordion. At >=768px it becomes
+   a bento grid. All transitions are native CSS (no JS libs).
+   ============================================================ */
+.features {
+  padding: clamp(72px, 10vw, 120px) 0;
+}
+
+/* ---------- ACCORDION (mobile-first default) ---------- */
+.bento {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bento__item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-2) 140%);
+  overflow: hidden;
+  transition: border-color var(--t-micro) var(--ease-out),
+    box-shadow var(--t-micro) var(--ease-out),
+    transform var(--t-micro) var(--ease-out);
+}
+.bento__item.is-active {
+  border-color: var(--line-strong);
+}
+
+.bento__head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 18px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.bento__icon {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  border-radius: 10px;
+  display: grid;
+  place-content: center;
+  background: rgba(255, 200, 1, 0.12);
+  color: var(--accent);
+}
+.bento__icon svg {
+  width: 20px;
+  height: 20px;
+}
+.bento__titles {
+  flex: 1;
+  min-width: 0;
+}
+.bento__title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.bento__tag {
+  display: block;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.bento__chev {
+  flex: none;
+  color: var(--ink-soft);
+  transition: transform var(--t-micro) var(--ease-out);
+}
+.bento__item.is-active .bento__chev {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+/* Collapsible panel via grid-template-rows (hardware-friendly, no height JS) */
+.bento__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--t-reflow) var(--ease-inout);
+}
+.bento__item.is-active .bento__panel {
+  grid-template-rows: 1fr;
+}
+.bento__panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.bento__panel p {
+  padding: 0 18px 20px 70px;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+}
+.bento__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 18px 20px 70px;
+}
+.bento__metric {
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  color: var(--ink);
+  background: rgba(217, 232, 226, 0.08);
+  border: 1px solid var(--line);
+  padding: 4px 9px;
+  border-radius: 999px;
+}
+
+/* ---------- BENTO GRID (desktop / tablet) ---------- */
+@media (min-width: 768px) {
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(150px, auto);
+    grid-auto-flow: dense;
+    gap: 16px;
+  }
+  .bento__item {
+    display: flex;
+    flex-direction: column;
+  }
+  /* On grid, panels are always expanded and the head is non-collapsing */
+  .bento__panel {
+    grid-template-rows: 1fr;
+    flex: 1;
+  }
+  .bento__chev {
+    display: none;
+  }
+  .bento__head {
+    cursor: default;
+    padding: 22px 22px 12px;
+  }
+  .bento__panel p,
+  .bento__metrics {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+  /* hover/active emphasis on desktop */
+  .bento__item {
+    transition: border-color var(--t-micro) var(--ease-out),
+      box-shadow var(--t-micro) var(--ease-out),
+      transform var(--t-micro) var(--ease-out),
+      background var(--t-micro) var(--ease-out);
+  }
+  .bento__item.is-active {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-glow);
+    transform: translateY(-3px);
+  }
+}
+
+@media (min-width: 1000px) {
+  .bento {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .bento__item.size-lg {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .bento__item.size-wide {
+    grid-column: span 2;
+  }
+  .bento__item.size-sm {
+    grid-column: span 1;
+  }
+  /* The featured (large) node gets a richer treatment */
+  .bento__item.size-lg .bento__title {
+    font-size: 1.3rem;
+  }
+}

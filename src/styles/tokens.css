@@ -1,0 +1,48 @@
+/* ============================================================
+   Design tokens — exact palette + typography from the brief.
+   Palette: Arctic Powder, Forsythia, Nocturnal Expedition,
+   Mystic Mint, Deep Saffron, Oceanic Noir.
+   ============================================================ */
+:root {
+  /* --- Brand palette (exact hex) --- */
+  --arctic-powder: #f1f6f4;
+  --forsythia: #ffc801;
+  --nocturnal: #114c5a;
+  --mystic-mint: #d9e8e2;
+  --deep-saffron: #ff9932;
+  --oceanic-noir: #172b36;
+
+  /* --- Semantic surface roles --- */
+  --bg: var(--oceanic-noir);
+  --bg-2: #11212a;
+  --surface: var(--nocturnal);
+  --surface-soft: #143b47;
+  --ink: var(--arctic-powder);
+  --ink-soft: #aec6cb;
+  --ink-muted: #7f9aa1;
+  --line: rgba(217, 232, 226, 0.14);
+  --line-strong: rgba(217, 232, 226, 0.28);
+
+  --accent: var(--forsythia);
+  --accent-2: var(--deep-saffron);
+  --on-accent: var(--oceanic-noir);
+
+  /* --- Typography --- */
+  --font-head: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* --- Motion (per brief constraints) --- */
+  --t-micro: 180ms;            /* hovers/toggles: 150–200ms */
+  --t-reflow: 360ms;           /* structural reflows: 300–400ms */
+  --ease-out: cubic-bezier(0.16, 0.84, 0.44, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* --- Spacing / radius / shadow --- */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --shadow: 0 18px 50px -24px rgba(0, 0, 0, 0.55);
+  --shadow-glow: 0 0 0 1px var(--line-strong), 0 24px 60px -28px rgba(255, 200, 1, 0.35);
+  --container: 1400px;
+  --gutter: clamp(20px, 4vw, 56px);
+}
