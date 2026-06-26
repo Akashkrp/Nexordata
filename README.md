@@ -26,7 +26,10 @@ The build is fully static and uses a relative base (`base: './'`), so it works o
 - **Netlify:** Build command `npm run build`, Publish directory `dist`.
 - **GitHub Pages:** `npm run build`, then publish the `dist/` folder (e.g. via `gh-pages`).
 
-> After deploying, update the `og:url` / `canonical` URLs in `index.html` to the live domain.
+**Live:** https://nexordata.vercel.app/
+
+> The `canonical`, `og:url`, `og:image`, and `twitter:image` tags in `index.html` are already
+> set to the live domain. If you move to a different domain, update those four values.
 
 ---
 
